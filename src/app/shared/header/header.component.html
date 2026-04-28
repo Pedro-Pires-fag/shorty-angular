@@ -1,0 +1,15 @@
+<header class="header">
+  <div class="logo">
+    🔗 Shorty
+  </div>
+
+  <nav class="nav">
+    <a routerLink="/home">Home</a>
+    <a routerLink="/stats">Estatísticas</a>
+  </nav>
+
+  <div class="user">
+    <span>Olá, {{ username }}</span>
+    <button (click)="logout()">Sair</button>
+  </div>
+</header>

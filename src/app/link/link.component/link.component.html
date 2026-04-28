@@ -1,0 +1,43 @@
+<div class="list-container">
+  <h2>Seus Links</h2>
+
+  @if (!loaded) {
+    <p>Carregando...</p>
+  } @else {
+    @if (links.length === 0) {
+      <p>Nenhum link encontrado.</p>
+    }
+
+    @for (link of links; track link.id) {
+      <div class="card">
+        <div class="left">
+          <span class="title">{{ link.title || 'Sem título' }}</span>
+
+          <a [href]="link.originalUrl" target="_blank" class="original">
+            {{ link.originalUrl }}
+          </a>
+
+          <a [href]="'http://localhost:8080/' + link.shortCode" target="_blank" class="short">
+            {{ link.shortCode }}
+          </a>
+        </div>
+
+        <div class="right">
+          <div class="stats">
+            <span class="clicks">👆 {{ link.clicks }}</span>
+
+            @if (!link.isActive) {
+              <span class="badge inactive">Inativo</span>
+            } @else if (isExpired(link)) {
+              <span class="badge expired">Expirado</span>
+            } @else {
+              <span class="badge active">Ativo</span>
+            }
+          </div>
+
+          <button class="delete-btn" (click)="delete(link.id)">Excluir</button>
+        </div>
+      </div>
+    }
+  }
+</div>

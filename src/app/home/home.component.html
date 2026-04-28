@@ -1,0 +1,32 @@
+<app-header></app-header>
+<div class="container">
+  <h1>🔗 Shorty</h1>
+
+  <div class="card">
+    <input
+      type="text"
+      [(ngModel)]="originalUrl"
+      placeholder="Cole sua URL aqui..."
+    />
+
+    <button (click)="encurtar()">Encurtar</button>
+  </div>
+
+  @if (urls.length > 0) {
+    <div class="list">
+      <h2>Suas URLs</h2>
+
+      @for (url of urls; track url.short) {
+        <div class="item">
+          <div class="info">
+            <span class="original">{{ url.original }}</span>
+            <span class="short">{{ url.short }}</span>
+          </div>
+
+          <button (click)="copiar(url.short)">Copiar</button>
+        </div>
+      }
+    </div>
+  }
+</div>
+<app-link></app-link>
