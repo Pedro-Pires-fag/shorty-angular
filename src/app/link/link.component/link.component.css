@@ -8,11 +8,10 @@
 h2 {
   margin-bottom: 20px;
   font-size: 22px;
-  color: #111;
+  color: #eaeaea;;
 }
 
 
-/* ===== CARD ===== */
 .card {
   display: flex;
   justify-content: space-between;
@@ -36,7 +35,6 @@ h2 {
 }
 
 
-/* ===== LEFT SIDE ===== */
 .left {
   display: flex;
   flex-direction: column;
@@ -76,7 +74,6 @@ h2 {
 }
 
 
-/* ===== RIGHT SIDE ===== */
 .right {
   display: flex;
   align-items: center;
@@ -95,8 +92,6 @@ h2 {
   font-weight: 500;
 }
 
-
-/* ===== BADGES ===== */
 .badge {
   padding: 5px 10px;
   border-radius: 999px;
@@ -104,30 +99,28 @@ h2 {
   font-weight: 500;
 }
 
-/* ativo */
 .active {
   background: #e6f4ea;
   color: #1e7e34;
 }
 
-/* inativo */
+
 .inactive {
   background: #fdecea;
   color: #c0392b;
 }
 
-/* expirado */
 .expired {
   background: #fff8e1;
   color: #b26a00;
 }
 
 
-/* ===== BUTTONS ===== */
 .delete-btn {
-  background: #fff;
   border: 1px solid #e5e7eb;
-  color: #444;
+  background: #fee2e2;
+  border-color: #f87171;
+  color: #b91c1c;
 
   padding: 6px 12px;
   border-radius: 8px;
@@ -137,14 +130,6 @@ h2 {
   transition: all 0.2s ease;
 }
 
-.delete-btn:hover {
-  background: #fee2e2;
-  border-color: #f87171;
-  color: #b91c1c;
-}
-
-
-/* ===== RESPONSIVO ===== */
 @media (max-width: 600px) {
   .card {
     flex-direction: column;

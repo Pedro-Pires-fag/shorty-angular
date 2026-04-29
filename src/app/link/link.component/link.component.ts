@@ -1,30 +1,41 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, input, OnInit } from '@angular/core';
 import { LinkService } from '../../services/link.service';
 import { Link } from '../link.model';
 
 @Component({
   selector: 'app-link',
   templateUrl: './link.component.html',
-  styleUrl: './link.component.css'
+  styleUrl: './link.component.css',
 })
 export class LinkListComponent implements OnInit {
-
   links: Link[] = [];
   loaded = false;
-
-  constructor(private linkService: LinkService, private cdr: ChangeDetectorRef) {}
+  @Input({required: true}) userId!: number;
+  constructor(
+    private linkService: LinkService,
+    private cdr: ChangeDetectorRef,
+  ) {}
 
   ngOnInit() {
     this.loadLinks();
+
+    this.linkService.linkCreated$.subscribe(() => {
+      setTimeout(() => {
+        this.loadLinks();
+      });
+    });
   }
 
-loadLinks() {
-  this.linkService.getByUser(1).subscribe(data => {
-    this.links = data;
-    this.loaded = true;
-    this.cdr.detectChanges();
-  });
-}
+  loadLinks() {
+    this.linkService.getByUser(this.userId).subscribe((data) => {
+      this.links = data.sort(
+        (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+      );
+
+      this.loaded = true;
+      this.cdr.detectChanges();
+    });
+  }
 
   delete(id: string) {
     this.linkService.delete(id).subscribe(() => {

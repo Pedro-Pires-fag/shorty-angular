@@ -17,6 +17,7 @@ export class LoginComponent {
   showPassword = false;
 
   login: Login = {
+    
     username: '',
     email: '',
     password: ''

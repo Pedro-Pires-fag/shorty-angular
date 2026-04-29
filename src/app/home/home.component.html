@@ -11,22 +11,28 @@
 
     <button (click)="encurtar()">Encurtar</button>
   </div>
+  @if (showForm) {
+  <div class="form-card">
 
-  @if (urls.length > 0) {
-    <div class="list">
-      <h2>Suas URLs</h2>
+    <h3>Novo Link</h3>
 
-      @for (url of urls; track url.short) {
-        <div class="item">
-          <div class="info">
-            <span class="original">{{ url.original }}</span>
-            <span class="short">{{ url.short }}</span>
-          </div>
+    <input
+      type="text"
+      [(ngModel)]="newLink.title"
+      placeholder="Título (opcional)"
+    />
 
-          <button (click)="copiar(url.short)">Copiar</button>
-        </div>
-      }
+    <input
+      type="datetime-local"
+      [(ngModel)]="newLink.expiresAt"
+    />
+
+    <div class="actions">
+      <button (click)="salvar()">Salvar</button>
+      <button class="cancel" (click)="cancelar()">Cancelar</button>
     </div>
-  }
+
+  </div>
+}
 </div>
-<app-link></app-link>
+<app-link [userId]="userId" ></app-link>

@@ -66,3 +66,43 @@ h1 {
   padding: 5px 10px;
   cursor: pointer;
 }
+
+.form-card {
+  margin: 20px 0;
+  padding: 20px;
+
+  background: #fff;
+  border: 1px solid #eaeaea;
+  border-radius: 12px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-card input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.actions button {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.actions button:first-child {
+  background: #2563eb;
+  color: white;
+}
+
+.actions .cancel {
+  background: #eee;
+}
