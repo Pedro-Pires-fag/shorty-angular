@@ -1,0 +1,40 @@
+<app-header></app-header>
+
+<div class="stats-container">
+  <h2>📊 Estatísticas</h2>
+
+  <div class="cards">
+    <div class="card">
+      <span>Total de Links</span>
+      <strong>{{ links.length }}</strong>
+    </div>
+
+    <div class="card">
+      <span>Total de Cliques</span>
+      <strong>{{ totalClicks }}</strong>
+    </div>
+
+    <div class="card">
+      <span>Ativos</span>
+      <strong>{{ active }}</strong>
+    </div>
+
+    <div class="card">
+      <span>Inativos</span>
+      <strong>{{ inactive }}</strong>
+    </div>
+
+    <div class="card">
+      <span>Expirados</span>
+      <strong>{{ expired }}</strong>
+    </div>
+  </div>
+
+  <div class="chart-container">
+    <canvas #chartCanvas></canvas>
+  </div>
+
+  @if (!links.length) {
+    <p class="empty">Nenhum dado ainda 😢</p>
+  }
+</div>
